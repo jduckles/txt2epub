@@ -30,3 +30,7 @@ Push this folder to a repo, then in **Settings → Pages** set the source to the
 - `fonts/fraunces.woff2` is a subsetted, self-hosted instance of [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) (SIL OFL, see `fonts/OFL.txt`) used for headings.
 - `test.mjs` — run with `node test.mjs` — checks the zip writer, text-cleanup, and spirograph logic (uses the system `unzip` to validate archive integrity).
 - `txt2epub` (the CLI) is a dependency-free Python 3 script.
+
+## License
+
+MIT (see `LICENSE`). The bundled font (`fonts/fraunces.woff2`) is separately licensed under the SIL Open Font License (see `fonts/OFL.txt`).
