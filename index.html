@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>txt2epub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">txt2epub</span>
+      <span class="brand-tag">text &rarr; chapters &rarr; epub, entirely in your browser</span>
+    </div>
+    <div class="topbar-actions">
+      <details class="menu" id="fileMenu">
+        <summary>File</summary>
+        <div class="menu-panel">
+          <button type="button" id="saveProjectBtn" class="menu-item">Save Project (.json)</button>
+          <button type="button" id="loadProjectBtn" class="menu-item">Load Project (.json)</button>
+          <input id="loadProjectInput" type="file" accept="application/json,.json" hidden>
+          <hr>
+          <button type="button" id="saveLibraryBtn" class="menu-item">Save to Shelf</button>
+          <div class="menu-label">Shelf</div>
+          <div id="libraryList" class="library-list"></div>
+          <hr>
+          <button type="button" id="clearLibraryBtn" class="menu-item danger">Clear Shelf&hellip;</button>
+          <p class="menu-footnote">Everything above stays in this browser tab &mdash; nothing is uploaded.</p>
+        </div>
+      </details>
+      <button type="button" id="generateBtn" class="primary">Bind This Book</button>
+    </div>
+  </header>
+
+  <div id="status" class="status-strip"></div>
+
+  <main class="workspace">
+    <div class="col col-meta">
+      <section class="panel">
+        <h2>Title Page</h2>
+        <div class="grid2">
+          <label>Title *
+            <input id="title" type="text" placeholder="The Story of...">
+          </label>
+          <label>Author
+            <input id="author" type="text" placeholder="Jane Doe">
+          </label>
+          <label>Language
+            <input id="language" type="text" value="en">
+          </label>
+          <label>Publisher
+            <input id="publisher" type="text" placeholder="(optional)">
+          </label>
+          <label>Publish date
+            <input id="pubdate" type="date">
+          </label>
+        </div>
+        <label>Description
+          <textarea id="description" rows="2" placeholder="(optional) shown in most reader library views"></textarea>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Jacket</h2>
+        <div class="cover-row">
+          <div id="coverPreview" class="cover-preview" aria-label="Generated cover preview"></div>
+          <div class="cover-controls">
+            <label>Background
+              <input id="bgHueSlider" type="range" min="0" max="360" step="1">
+            </label>
+            <label>Spirograph
+              <input id="spiroHueSlider" type="range" min="0" max="360" step="1">
+            </label>
+            <button id="newCoverBtn" type="button">New Plate</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Front Matter <span class="hint">optional</span></h2>
+        <label>Dedication / preface / foreword
+          <textarea id="frontmatter" rows="3" placeholder="Leave blank to skip."></textarea>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Manuscript Prep</h2>
+        <div class="opts">
+          <label class="check"><input id="optRejoin" type="checkbox"> Rejoin hard-wrapped lines</label>
+          <label class="check"><input id="optSmart" type="checkbox"> Smart punctuation</label>
+        </div>
+        <p class="hint">Applied automatically when you paste new text, or anytime via Tidy Text.</p>
+      </section>
+    </div>
+
+    <div class="col col-editor">
+      <div class="chapter-tabs" id="chapterTabs"></div>
+      <section class="panel editor-panel">
+        <div class="editor-toolbar">
+          <input id="activeChapterTitle" type="text" class="chapterTitle" placeholder="Chapter title">
+          <div class="editor-actions">
+            <button type="button" id="tidyBtn" title="Normalize line endings, spacing, and quotes">Tidy Text</button>
+            <button type="button" id="moveUpBtn" title="Move earlier">&uarr;</button>
+            <button type="button" id="moveDownBtn" title="Move later">&darr;</button>
+            <button type="button" id="removeChapterBtn" class="danger" title="Remove this chapter">Remove</button>
+          </div>
+        </div>
+        <textarea id="activeChapterText" class="active-editor" placeholder="Paste chapter text here..."></textarea>
+        <div class="add-row">
+          <button type="button" id="addChapterBtn" class="add-chapter">+ Add another chapter</button>
+          <button type="button" id="importTxtBtn">Import .txt file(s)</button>
+          <input id="importTxtInput" type="file" accept=".txt,text/plain" multiple hidden>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
